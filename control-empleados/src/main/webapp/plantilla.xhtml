@@ -1,0 +1,10 @@
+<h:form>
+    <p:menubar>
+        <p:menuitem value="Inicio" outcome="inicio" icon="pi pi-home" />
+        <p:menuitem value="Registro Empleados" outcome="registro" icon="pi pi-user-plus" />
+        <p:menuitem value="Asistencia" outcome="asistencia" icon="pi pi-clock" />
+        <f:facet name="options">
+            <p:commandButton value="Cerrar Sesión" action="#{loginController.logout}" icon="pi pi-sign-out" />
+        </f:facet>
+    </p:menubar>
+</h:form>

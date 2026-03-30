@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Login - Control Empleados</title>
+    <style>
+        body { background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    </style>
+</h:head>
+<h:body>
+    <h:form id="formLogin">
+        <p:growl id="growl" showDetail="true" />
+
+        <p:card title="Acceso Grupo #3" style="width: 25rem">
+            <div class="ui-fluid">
+                <div style="margin-bottom: 1rem">
+                    <p:outputLabel for="user" value="Usuario (admin)" />
+                    <p:inputText id="user" value="#{loginController.usuario}" required="true" />
+                </div>
+                <div style="margin-bottom: 1rem">
+                    <p:outputLabel for="pwd" value="Clave (123)" />
+                    <p:password id="pwd" value="#{loginController.password}" required="true" />
+                </div>
+            </div>
+            <f:facet name="footer">
+                <p:commandButton value="Entrar" action="#{loginController.login}" update="growl" icon="pi pi-sign-in" />
+            </f:facet>
+        </p:card>
+    </h:form>
+</h:body>
+</html>

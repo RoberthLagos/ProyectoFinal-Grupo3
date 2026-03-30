@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Control de Empleados - Grupo #3</title>
+    <h:outputStylesheet name="css/estilos.css" />
+    <style>
+        body { background-color: #f4f7f6; margin: 0; font-family: sans-serif; }
+        .header { background-color: #004a99; color: white; padding: 15px; text-align: center; margin-bottom: 20px; }
+        .container { padding: 20px; }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="header">
+        <h1>Sistema de Control de Asistencia - Grupo #3</h1>
+    </div>
+
+    <div class="container">
+        <h:form id="menuForm">
+            <p:menubar style="margin-bottom:20px;">
+                <p:menuitem value="Inicio" icon="pi pi-home" url="registro.xhtml"/>
+                <p:menuitem value="Reportes" icon="pi pi-chart-bar" url="#"/>
+                <p:menuitem value="Configuración" icon="pi pi-cog" url="#"/>
+                <f:facet name="options">
+                    <p:commandButton value="Cerrar Sesión" icon="pi pi-sign-out" styleClass="ui-button-danger" />
+                </f:facet>
+            </p:menubar>
+        </h:form>
+
+        <div class="ui-g">
+            <div class="ui-g-12 ui-md-4">
+                <p:card title="Nueva Marcación" style="margin-bottom: 20px">
+                    <h:form id="formRegistro">
+                        <p:growl id="msgs" showDetail="true" />
+
+                        <div class="ui-fluid">
+                            <div style="margin-bottom:10px;">
+                                <p:outputLabel for="nombre" value="Nombre del Empleado:" />
+                                <p:inputText id="nombre" value="#{marcacionController.nuevaMarcacion.empleado.nombre}" required="true" />
+                            </div>
+
+                            <div style="margin-bottom:10px;">
+                                <p:outputLabel for="identidad" value="Número de Identidad:" />
+                                <p:inputMask id="identidad" value="#{marcacionController.nuevaMarcacion.empleado.identidad}"
+                                             mask="9999-9999-99999" required="true" />
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin-top:20px;">
+                            <p:commandButton value="Marcar ENTRADA"
+                                             action="#{marcacionController.registrarMarcacion('ENTRADA')}"
+                                             update="formRegistro :formTabla:tabla"
+                                             styleClass="ui-button-success" icon="pi pi-sign-in" />
+
+                            <p:commandButton value="Marcar SALIDA"
+                                             action="#{marcacionController.registrarMarcacion('SALIDA')}"
+                                             update="formRegistro :formTabla:tabla"
+                                             styleClass="ui-button-warning" icon="pi pi-sign-out" />
+                        </div>
+                    </h:form>
+                </p:card>
+            </div>
+
+            <div class="ui-g-12 ui-md-8">
+                <h:form id="formTabla">
+                    <p:dataTable id="tabla" value="#{marcacionController.listaMarcaciones}" var="m"
+                                 emptyMessage="No hay marcaciones registradas hoy."
+                                 rows="10" paginator="true">
+
+                        <f:facet name="header">
+                            Historial de Asistencia de Hoy
+                        </f:facet>
+
+                        <p:column headerText="Empleado" filterBy="#{m.empleado.nombre}">
+                            <h:outputText value="#{m.empleado.nombre}" />
+                        </p:column>
+
+                        <p:column headerText="Tipo" style="text-align:center">
+                            <p:tag value="#{m.tipo}" severity="#{m.tipo == 'ENTRADA' ? 'success' : 'warning'}" />
+                        </p:column>
+
+                        <p:column headerText="Fecha y Hora" style="text-align:center">
+                            <h:outputText value="#{m.fechaHora}">
+                                <f:convertDateTime pattern="dd/MM/yyyy hh:mm a" type="localDateTime" />
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Acciones" style="text-align:center">
+                            <p:commandButton icon="pi pi-trash" styleClass="ui-button-danger ui-button-flat"
+                                             title="Eliminar registro" />
+                        </p:column>
+                    </p:dataTable>
+                </h:form>
+            </div>
+        </div>
+    </div>
+</h:body>
+</html>
