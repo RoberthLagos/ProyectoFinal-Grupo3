@@ -2,15 +2,24 @@ package com.control.model;
 
 import java.io.Serializable;
 
-public class Usuario extends Empleado implements Serializable {
+public class Usuario implements Serializable {
 
+    private int idUsuario;
     private String username;
     private String password;
     private String rol;
     private boolean activo;
+    private Empleado empleado;
 
     public Usuario() {
-        super();
+    }
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     public String getUsername() {
@@ -43,5 +52,13 @@ public class Usuario extends Empleado implements Serializable {
 
     public void setActivo(boolean activo) {
         this.activo = activo;
+    }
+
+    public Empleado getEmpleado() {
+        return empleado;
+    }
+
+    public void setEmpleado(Empleado empleado) {
+        this.empleado = empleado;
     }
 }
