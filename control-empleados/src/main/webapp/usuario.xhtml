@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Gestión de Usuarios</title>
+</h:head>
+
+<h:body>
+
+    <h:form id="formUsuario">
+
+        <p:growl id="msg" showDetail="true" />
+
+        <p:panel header="Registro de Usuarios">
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <h:outputLabel for="idUsuario" value="ID Usuario:" />
+                <p:inputText id="idUsuario"
+                             value="#{usuarioController.usuario.idUsuario}" />
+
+                <h:outputLabel for="username" value="Username:" />
+                <p:inputText id="username"
+                             value="#{usuarioController.usuario.username}"
+                             required="true"
+                             requiredMessage="El username es obligatorio" />
+
+                <h:outputLabel for="password" value="Password:" />
+                <p:password id="password"
+                            value="#{usuarioController.usuario.password}"
+                            required="true"
+                            requiredMessage="La contraseña es obligatoria" />
+
+                <h:outputLabel for="rol" value="Rol:" />
+                <p:inputText id="rol"
+                             value="#{usuarioController.usuario.rol}" />
+
+                <h:outputLabel for="activo" value="Activo:" />
+                <p:selectBooleanCheckbox id="activo"
+                                         value="#{usuarioController.usuario.activo}" />
+
+            </h:panelGrid>
+
+            <br/>
+
+            <p:commandButton value="Guardar"
+                             action="#{usuarioController.guardar}"
+                             update="formUsuario tablaUsuarios msg"
+                             icon="pi pi-save" />
+
+            <p:commandButton value="Actualizar"
+                             action="#{usuarioController.actualizar}"
+                             update="formUsuario tablaUsuarios msg"
+                             icon="pi pi-refresh"
+                             style="margin-left:10px" />
+
+            <p:commandButton value="Limpiar"
+                             action="#{usuarioController.limpiar}"
+                             update="formUsuario msg"
+                             icon="pi pi-eraser"
+                             style="margin-left:10px"
+                             immediate="true" />
+
+        </p:panel>
+
+        <br/>
+
+        <p:dataTable id="tablaUsuarios"
+                     value="#{usuarioController.listaUsuarios}"
+                     var="u"
+                     paginator="true"
+                     rows="5"
+                     emptyMessage="No hay usuarios registrados">
+
+            <p:column headerText="ID">
+                <h:outputText value="#{u.idUsuario}" />
+            </p:column>
+
+            <p:column headerText="Username">
+                <h:outputText value="#{u.username}" />
+            </p:column>
+
+            <p:column headerText="Password">
+                <h:outputText value="#{u.password}" />
+            </p:column>
+
+            <p:column headerText="Rol">
+                <h:outputText value="#{u.rol}" />
+            </p:column>
+
+            <p:column headerText="Activo">
+                <h:outputText value="#{u.activo ? 'Sí' : 'No'}" />
+            </p:column>
+
+            <p:column headerText="Acciones">
+                <p:commandButton value="Editar"
+                                 action="#{usuarioController.editar(u)}"
+                                 update="formUsuario msg"
+                                 icon="pi pi-pencil" />
+
+                <p:commandButton value="Eliminar"
+                                 action="#{usuarioController.eliminar(u)}"
+                                 update="tablaUsuarios msg"
+                                 icon="pi pi-trash"
+                                 style="margin-left:5px" />
+            </p:column>
+
+        </p:dataTable>
+
+    </h:form>
+
+</h:body>
+</html>
