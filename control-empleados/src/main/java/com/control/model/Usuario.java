@@ -12,6 +12,16 @@ public class Usuario implements Serializable {
     private Empleado empleado;
 
     public Usuario() {
+        this.empleado = new Empleado();
+    }
+
+    public Usuario(int idUsuario, String username, String password, String rol, boolean activo, Empleado empleado) {
+        this.idUsuario = idUsuario;
+        this.username = username;
+        this.password = password;
+        this.rol = rol;
+        this.activo = activo;
+        this.empleado = empleado;
     }
 
     public int getIdUsuario() {

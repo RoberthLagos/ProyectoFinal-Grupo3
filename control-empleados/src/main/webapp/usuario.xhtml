@@ -1,116 +1,74 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui">
 
 <h:head>
-    <title>Gestión de Usuarios</title>
+    <title>Usuario</title>
 </h:head>
 
 <h:body>
 
-    <h:form id="formUsuario">
+    <!-- HEADER (igual que tu sistema) -->
+    <div style="background:#0d4d92; color:white; padding:15px; text-align:center;">
+        <h2>Sistema de Control de Asistencia - Grupo #3</h2>
+    </div>
 
-        <p:growl id="msg" showDetail="true" />
+    <h:form id="menuForm">
+        <p:menubar style="margin-bottom:20px;">
+            <p:menuitem value="Inicio" icon="pi pi-home" url="registro.xhtml"/>
+            <p:menuitem value="Reportes" icon="pi pi-chart-bar" url="#"/>
+            <p:menuitem value="Configuración" icon="pi pi-cog" url="#"/>
+            <f:facet name="options">
+                <p:commandButton value="Cerrar Sesión" icon="pi pi-sign-out" styleClass="ui-button-danger" />
+            </f:facet>
+        </p:menubar>
+    </h:form>
 
-        <p:panel header="Registro de Usuarios">
+        <span style="float:right;">
+            <button style="background:red; color:white;">Cerrar Sesión</button>
+        </span>
+    </div>
+
+    <br/>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div style="display:flex; gap:20px; padding:20px;">
+
+        <!-- PANEL IZQUIERDO -->
+        <div style="width:40%; background:white; padding:20px; border-radius:5px; box-shadow:0 0 5px gray;">
+
+            <h3>Mi Información</h3>
 
             <h:panelGrid columns="2" cellpadding="8">
 
-                <h:outputLabel for="idUsuario" value="ID Usuario:" />
-                <p:inputText id="idUsuario"
-                             value="#{usuarioController.usuario.idUsuario}" />
+                <h:outputText value="Usuario:" />
+                <h:outputText value="#{usuarioController.usuarioActual.username}" />
 
-                <h:outputLabel for="username" value="Username:" />
-                <p:inputText id="username"
-                             value="#{usuarioController.usuario.username}"
-                             required="true"
-                             requiredMessage="El username es obligatorio" />
+                <h:outputText value="Rol:" />
+                <h:outputText value="#{usuarioController.usuarioActual.rol}" />
 
-                <h:outputLabel for="password" value="Password:" />
-                <p:password id="password"
-                            value="#{usuarioController.usuario.password}"
-                            required="true"
-                            requiredMessage="La contraseña es obligatoria" />
+                <h:outputText value="Activo:" />
+                <h:outputText value="#{usuarioController.usuarioActual.activo ? 'Sí' : 'No'}" />
 
-                <h:outputLabel for="rol" value="Rol:" />
-                <p:inputText id="rol"
-                             value="#{usuarioController.usuario.rol}" />
+                <h:outputText value="Nombre:" />
+                <h:outputText value="#{usuarioController.usuarioActual.empleado.nombre}" />
 
-                <h:outputLabel for="activo" value="Activo:" />
-                <p:selectBooleanCheckbox id="activo"
-                                         value="#{usuarioController.usuario.activo}" />
+                <h:outputText value="Apellido:" />
+                <h:outputText value="#{usuarioController.usuarioActual.empleado.apellido}" />
+
+                <h:outputText value="Identidad:" />
+                <h:outputText value="#{usuarioController.usuarioActual.empleado.identidad}" />
+
+                <h:outputText value="Puesto:" />
+                <h:outputText value="#{usuarioController.usuarioActual.empleado.puesto}" />
 
             </h:panelGrid>
 
-            <br/>
+        </div>
 
-            <p:commandButton value="Guardar"
-                             action="#{usuarioController.guardar}"
-                             update="formUsuario tablaUsuarios msg"
-                             icon="pi pi-save" />
 
-            <p:commandButton value="Actualizar"
-                             action="#{usuarioController.actualizar}"
-                             update="formUsuario tablaUsuarios msg"
-                             icon="pi pi-refresh"
-                             style="margin-left:10px" />
-
-            <p:commandButton value="Limpiar"
-                             action="#{usuarioController.limpiar}"
-                             update="formUsuario msg"
-                             icon="pi pi-eraser"
-                             style="margin-left:10px"
-                             immediate="true" />
-
-        </p:panel>
-
-        <br/>
-
-        <p:dataTable id="tablaUsuarios"
-                     value="#{usuarioController.listaUsuarios}"
-                     var="u"
-                     paginator="true"
-                     rows="5"
-                     emptyMessage="No hay usuarios registrados">
-
-            <p:column headerText="ID">
-                <h:outputText value="#{u.idUsuario}" />
-            </p:column>
-
-            <p:column headerText="Username">
-                <h:outputText value="#{u.username}" />
-            </p:column>
-
-            <p:column headerText="Password">
-                <h:outputText value="#{u.password}" />
-            </p:column>
-
-            <p:column headerText="Rol">
-                <h:outputText value="#{u.rol}" />
-            </p:column>
-
-            <p:column headerText="Activo">
-                <h:outputText value="#{u.activo ? 'Sí' : 'No'}" />
-            </p:column>
-
-            <p:column headerText="Acciones">
-                <p:commandButton value="Editar"
-                                 action="#{usuarioController.editar(u)}"
-                                 update="formUsuario msg"
-                                 icon="pi pi-pencil" />
-
-                <p:commandButton value="Eliminar"
-                                 action="#{usuarioController.eliminar(u)}"
-                                 update="tablaUsuarios msg"
-                                 icon="pi pi-trash"
-                                 style="margin-left:5px" />
-            </p:column>
-
-        </p:dataTable>
-
-    </h:form>
+    </div>
 
 </h:body>
 </html>
