@@ -1,40 +1,26 @@
-package com.control.model;
+public class Marcacion {
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
+    private int id;
+    private Date fecha;
+    private String tipo; // ENTRADA / SALIDA
+    private Empleado empleado;
 
-public class Marcacion implements Serializable {
+    public Marcacion() {}
 
-    private Integer id;
-    private Empleado empleado; // Aquí conectamos la marcación con el empleado
-    private LocalDateTime fechaHora; // Guarda fecha y hora exacta
-    private String tipo; // "ENTRADA" o "SALIDA"
-
-    public Marcacion() {
-    }
-
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 
-    public Empleado getEmpleado() {
-        return empleado;
+    public Date getFecha() {
+        return fecha;
     }
 
-    public void setEmpleado(Empleado empleado) {
-        this.empleado = empleado;
-    }
-
-    public LocalDateTime getFechaHora() {
-        return fechaHora;
-    }
-
-    public void setFechaHora(LocalDateTime fechaHora) {
-        this.fechaHora = fechaHora;
+    public void setFecha(Date fecha) {
+        this.fecha = fecha;
     }
 
     public String getTipo() {
@@ -43,5 +29,13 @@ public class Marcacion implements Serializable {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
+    }
+
+    public Empleado getEmpleado() {
+        return empleado;
+    }
+
+    public void setEmpleado(Empleado empleado) {
+        this.empleado = empleado;
     }
 }
