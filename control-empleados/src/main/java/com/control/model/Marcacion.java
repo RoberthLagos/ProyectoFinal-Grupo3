@@ -1,36 +1,21 @@
 package com.control.model;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 public class Marcacion implements Serializable {
 
     private int idMarcacion;
-    private LocalDateTime fechaHora;
+    private Date fechaHora;
     private String tipo;
     private String observacion;
-    private Integer idEmpleado;
-    private Empleado empleado;
+    private int idEmpleado;
+    private String nombreEmpleado;
+    private boolean activo;
 
     public Marcacion() {
-    }
-
-    public Marcacion(int idMarcacion, LocalDateTime fechaHora, String tipo,
-                     String observacion, Integer idEmpleado, Empleado empleado) {
-        this.idMarcacion = idMarcacion;
-        this.fechaHora = fechaHora;
-        this.tipo = tipo;
-        this.observacion = observacion;
-        this.idEmpleado = idEmpleado;
-        this.empleado = empleado;
-    }
-
-    public String getFechaHoraFormateada() {
-        if (fechaHora == null) {
-            return "";
-        }
-        return fechaHora.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        this.activo = true;
+        this.fechaHora = new Date();
     }
 
     public int getIdMarcacion() {
@@ -41,11 +26,11 @@ public class Marcacion implements Serializable {
         this.idMarcacion = idMarcacion;
     }
 
-    public LocalDateTime getFechaHora() {
+    public Date getFechaHora() {
         return fechaHora;
     }
 
-    public void setFechaHora(LocalDateTime fechaHora) {
+    public void setFechaHora(Date fechaHora) {
         this.fechaHora = fechaHora;
     }
 
@@ -65,22 +50,27 @@ public class Marcacion implements Serializable {
         this.observacion = observacion;
     }
 
-    public Integer getIdEmpleado() {
+    public int getIdEmpleado() {
         return idEmpleado;
     }
 
-    public void setIdEmpleado(Integer idEmpleado) {
+    public void setIdEmpleado(int idEmpleado) {
         this.idEmpleado = idEmpleado;
     }
 
-    public Empleado getEmpleado() {
-        return empleado;
+    public String getNombreEmpleado() {
+        return nombreEmpleado;
     }
 
-    public void setEmpleado(Empleado empleado) {
-        this.empleado = empleado;
-        if (empleado != null) {
-            this.idEmpleado = empleado.getId();
-        }
+    public void setNombreEmpleado(String nombreEmpleado) {
+        this.nombreEmpleado = nombreEmpleado;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 }

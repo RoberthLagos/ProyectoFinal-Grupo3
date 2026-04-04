@@ -1,5 +1,4 @@
 package com.control.BaseDeDatos;
-import com.control.model.Empleado;
 import com.control.model.Usuario;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -7,6 +6,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import com.control.model.Puesto;
+import com.control.model.Empleado;
+import com.control.model.Marcacion;
+import java.sql.Timestamp;
 
 public class BaseDeDatos {
 

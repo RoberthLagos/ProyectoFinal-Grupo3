@@ -1,46 +1,95 @@
 package com.control.controller;
 
-import com.control.model.Empleado;
+import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Marcacion;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Named
 @SessionScoped
 public class MarcacionController implements Serializable {
 
-    private Marcacion nuevaMarcacion = new Marcacion();
-    private List<Marcacion> listaMarcaciones = new ArrayList<>();
+    private Marcacion nuevaMarcacion;
+    private Marcacion marcacionSeleccionada;
+    private List<Marcacion> listaMarcaciones;
 
-    public MarcacionController() {
-        nuevaMarcacion.setEmpleado(new Empleado());
-    }
-
-    public void registrarMarcacion(String tipo) {
-        Marcacion registro = new Marcacion();
-        registro.setIdMarcacion(listaMarcaciones.size() + 1);
-        registro.setFechaHora(LocalDateTime.now());
-        registro.setTipo(tipo);
-        registro.setObservacion(nuevaMarcacion.getObservacion());
-        registro.setEmpleado(nuevaMarcacion.getEmpleado());
-
-        if (nuevaMarcacion.getEmpleado() != null) {
-            registro.setIdEmpleado(nuevaMarcacion.getEmpleado().getId());
-        }
-
-        listaMarcaciones.add(registro);
-
+    @PostConstruct
+    public void init() {
         nuevaMarcacion = new Marcacion();
-        nuevaMarcacion.setEmpleado(new Empleado());
+        marcacionSeleccionada = new Marcacion();
+        listaMarcaciones = new ArrayList<>();
+        cargarMarcaciones();
     }
 
-    public void eliminarMarcacion(Marcacion marcacion) {
-        listaMarcaciones.remove(marcacion);
+    public void cargarMarcaciones() {
+        BaseDeDatos db = new BaseDeDatos();
+        listaMarcaciones = db.listarMarcaciones();
+
+        if (listaMarcaciones == null) {
+            listaMarcaciones = new ArrayList<>();
+        }
+    }
+
+    public void guardar() {
+        nuevaMarcacion.setFechaHora(new Date());
+
+        BaseDeDatos db = new BaseDeDatos();
+        boolean ok = db.insertarMarcacion(nuevaMarcacion);
+
+        if (ok) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Marcación guardada"));
+            nuevaMarcacion = new Marcacion();
+            cargarMarcaciones();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo guardar"));
+        }
+    }
+
+    public void editar() {
+        BaseDeDatos db = new BaseDeDatos();
+        boolean ok = db.actualizarMarcacion(marcacionSeleccionada);
+
+        if (ok) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Marcación actualizada"));
+            marcacionSeleccionada = new Marcacion();
+            cargarMarcaciones();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo actualizar"));
+        }
+    }
+
+    public void eliminar(Marcacion m) {
+        BaseDeDatos db = new BaseDeDatos();
+        boolean ok = db.eliminarMarcacion(m.getIdMarcacion());
+
+        if (ok) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Marcación eliminada"));
+            cargarMarcaciones();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo eliminar"));
+        }
+    }
+
+    public void seleccionar(Marcacion m) {
+        marcacionSeleccionada = m;
+    }
+
+    public void limpiar() {
+        nuevaMarcacion = new Marcacion();
     }
 
     public Marcacion getNuevaMarcacion() {
@@ -49,6 +98,14 @@ public class MarcacionController implements Serializable {
 
     public void setNuevaMarcacion(Marcacion nuevaMarcacion) {
         this.nuevaMarcacion = nuevaMarcacion;
+    }
+
+    public Marcacion getMarcacionSeleccionada() {
+        return marcacionSeleccionada;
+    }
+
+    public void setMarcacionSeleccionada(Marcacion marcacionSeleccionada) {
+        this.marcacionSeleccionada = marcacionSeleccionada;
     }
 
     public List<Marcacion> getListaMarcaciones() {

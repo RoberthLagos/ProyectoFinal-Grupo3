@@ -12,7 +12,7 @@ public class Empleado implements Serializable {
     private String telefono;
     private String identidad;
     private Date fechaContrato;
-    private Integer idPuesto;
+    private int idPuesto;
     private String puesto;
     private boolean activo;
 
@@ -20,22 +20,8 @@ public class Empleado implements Serializable {
         this.activo = true;
     }
 
-    public Empleado(int id, String nombre, String apellido, String email, String telefono,
-                    String identidad, Date fechaContrato, Integer idPuesto, String puesto, boolean activo) {
-        this.id = id;
-        this.nombre = nombre;
-        this.apellido = apellido;
-        this.email = email;
-        this.telefono = telefono;
-        this.identidad = identidad;
-        this.fechaContrato = fechaContrato;
-        this.idPuesto = idPuesto;
-        this.puesto = puesto;
-        this.activo = activo;
-    }
-
     public String getNombreCompleto() {
-        return (nombre != null ? nombre : "") + " " + (apellido != null ? apellido : "");
+        return nombre + " " + apellido;
     }
 
     public int getId() {
@@ -94,11 +80,11 @@ public class Empleado implements Serializable {
         this.fechaContrato = fechaContrato;
     }
 
-    public Integer getIdPuesto() {
+    public int getIdPuesto() {
         return idPuesto;
     }
 
-    public void setIdPuesto(Integer idPuesto) {
+    public void setIdPuesto(int idPuesto) {
         this.idPuesto = idPuesto;
     }
 
