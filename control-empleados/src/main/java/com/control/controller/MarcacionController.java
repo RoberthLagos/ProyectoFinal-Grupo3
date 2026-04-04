@@ -4,36 +4,43 @@ import com.control.model.Empleado;
 import com.control.model.Marcacion;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Named // Esto permite que la página .xhtml reconozca este código
-@SessionScoped // Mantiene los datos mientras el navegador esté abierto
+@Named
+@SessionScoped
 public class MarcacionController implements Serializable {
 
     private Marcacion nuevaMarcacion = new Marcacion();
     private List<Marcacion> listaMarcaciones = new ArrayList<>();
 
     public MarcacionController() {
-        // Por ahora, inicializamos un empleado vacío dentro de la marcación
         nuevaMarcacion.setEmpleado(new Empleado());
     }
 
-    // El método que se activará al hacer clic en el botón
     public void registrarMarcacion(String tipo) {
-        nuevaMarcacion.setFechaHora(LocalDateTime.now());
-        nuevaMarcacion.setTipo(tipo);
+        Marcacion registro = new Marcacion();
+        registro.setIdMarcacion(listaMarcaciones.size() + 1);
+        registro.setFechaHora(LocalDateTime.now());
+        registro.setTipo(tipo);
+        registro.setObservacion(nuevaMarcacion.getObservacion());
+        registro.setEmpleado(nuevaMarcacion.getEmpleado());
 
-        // Guardamos la marcación en nuestra lista temporal
-        listaMarcaciones.add(nuevaMarcacion);
+        if (nuevaMarcacion.getEmpleado() != null) {
+            registro.setIdEmpleado(nuevaMarcacion.getEmpleado().getId());
+        }
 
-        // Limpiamos para la siguiente marcación
+        listaMarcaciones.add(registro);
+
         nuevaMarcacion = new Marcacion();
         nuevaMarcacion.setEmpleado(new Empleado());
+    }
 
-        System.out.println("¡Marcación de " + tipo + " registrada con éxito!");
+    public void eliminarMarcacion(Marcacion marcacion) {
+        listaMarcaciones.remove(marcacion);
     }
 
     public Marcacion getNuevaMarcacion() {

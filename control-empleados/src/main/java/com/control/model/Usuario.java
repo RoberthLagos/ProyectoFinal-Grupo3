@@ -9,19 +9,26 @@ public class Usuario implements Serializable {
     private String password;
     private String rol;
     private boolean activo;
+    private Integer idEmpleado;
     private Empleado empleado;
 
     public Usuario() {
-        this.empleado = new Empleado();
+        this.activo = true;
     }
 
-    public Usuario(int idUsuario, String username, String password, String rol, boolean activo, Empleado empleado) {
+    public Usuario(int idUsuario, String username, String password, String rol,
+                   boolean activo, Integer idEmpleado, Empleado empleado) {
         this.idUsuario = idUsuario;
         this.username = username;
         this.password = password;
         this.rol = rol;
         this.activo = activo;
+        this.idEmpleado = idEmpleado;
         this.empleado = empleado;
+    }
+
+    public boolean esAdmin() {
+        return "ADMIN".equalsIgnoreCase(rol) || "Administrador".equalsIgnoreCase(rol);
     }
 
     public int getIdUsuario() {
@@ -64,11 +71,22 @@ public class Usuario implements Serializable {
         this.activo = activo;
     }
 
+    public Integer getIdEmpleado() {
+        return idEmpleado;
+    }
+
+    public void setIdEmpleado(Integer idEmpleado) {
+        this.idEmpleado = idEmpleado;
+    }
+
     public Empleado getEmpleado() {
         return empleado;
     }
 
     public void setEmpleado(Empleado empleado) {
         this.empleado = empleado;
+        if (empleado != null) {
+            this.idEmpleado = empleado.getId();
+        }
     }
 }
