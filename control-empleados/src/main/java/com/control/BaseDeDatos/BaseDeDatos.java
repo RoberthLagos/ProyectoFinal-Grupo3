@@ -83,9 +83,7 @@ public class BaseDeDatos {
         }
     }
 
-    // =========================
     // LOGIN
-    // =========================
     public Usuario validarLogin(String username, String password) {
         Usuario usuario = null;
 
@@ -117,9 +115,7 @@ public class BaseDeDatos {
         return usuario;
     }
 
-    // =========================
     // LISTAR
-    // =========================
     public List<Usuario> listarUsuarios() {
         List<Usuario> lista = new ArrayList<>();
 
@@ -149,9 +145,7 @@ public class BaseDeDatos {
         return lista;
     }
 
-    // =========================
     // INSERTAR
-    // =========================
     public boolean insertarUsuario(Usuario u) {
         try {
             String sql = "INSERT INTO usuario (username, password, rol, activo) VALUES (?, ?, ?, ?)";
@@ -170,9 +164,7 @@ public class BaseDeDatos {
         return false;
     }
 
-    // =========================
     // ACTUALIZAR
-    // =========================
     public boolean actualizarUsuario(Usuario u) {
         try {
             String sql = "UPDATE usuario SET username=?, password=?, rol=?, activo=? WHERE id_usuario=?";
@@ -194,7 +186,6 @@ public class BaseDeDatos {
 
 
     // ELIMINAR
-
     public boolean eliminarUsuario(int id) {
         try {
             String sql = "DELETE FROM usuario WHERE id_usuario=?";
