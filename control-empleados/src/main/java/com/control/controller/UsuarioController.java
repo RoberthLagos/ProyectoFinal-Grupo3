@@ -1,12 +1,11 @@
 package com.control.controller;
-import com.control.BaseDeDatos.UsuarioDB;
+import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Usuario;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +27,7 @@ public class UsuarioController implements Serializable {
     }
 
     public void cargarUsuarios() {
-        UsuarioDB db = new UsuarioDB();
+        BaseDeDatos db = new BaseDeDatos();
         listaUsuarios = db.listarUsuarios();
 
         if (listaUsuarios == null) {
@@ -37,13 +36,12 @@ public class UsuarioController implements Serializable {
     }
 
     public void guardar() {
-        UsuarioDB db = new UsuarioDB();
+        BaseDeDatos db = new BaseDeDatos();
         boolean ok = db.insertarUsuario(nuevoUsuario);
 
         if (ok) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage("Usuario guardado"));
-
             nuevoUsuario = new Usuario();
             cargarUsuarios();
         } else {
@@ -54,13 +52,12 @@ public class UsuarioController implements Serializable {
     }
 
     public void editar() {
-        UsuarioDB db = new UsuarioDB();
+        BaseDeDatos db = new BaseDeDatos();
         boolean ok = db.actualizarUsuario(usuarioSeleccionado);
 
         if (ok) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage("Usuario actualizado"));
-
             usuarioSeleccionado = new Usuario();
             cargarUsuarios();
         } else {
@@ -71,7 +68,7 @@ public class UsuarioController implements Serializable {
     }
 
     public void eliminar(Usuario u) {
-        UsuarioDB db = new UsuarioDB();
+        BaseDeDatos db = new BaseDeDatos();
         boolean ok = db.eliminarUsuario(u.getIdUsuario());
 
         if (ok) {
@@ -85,12 +82,12 @@ public class UsuarioController implements Serializable {
         }
     }
 
-    public void limpiar() {
-        nuevoUsuario = new Usuario();
-    }
-
     public void seleccionar(Usuario u) {
         usuarioSeleccionado = u;
+    }
+
+    public void limpiar() {
+        nuevoUsuario = new Usuario();
     }
 
     public Usuario getNuevoUsuario() {

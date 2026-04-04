@@ -1,5 +1,5 @@
 package com.control.controller;
-import com.control.BaseDeDatos.UsuarioDB;
+import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Usuario;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
@@ -18,11 +18,12 @@ public class LoginController implements Serializable {
     private Usuario usuarioLogueado;
 
     public String login() {
-        UsuarioDB db = new UsuarioDB();
+        BaseDeDatos db = new BaseDeDatos();
         Usuario u = db.validarLogin(username, password);
 
         if (u != null) {
             usuarioLogueado = u;
+
             FacesContext.getCurrentInstance().getExternalContext()
                     .getSessionMap().put("usuarioLogueado", usuarioLogueado);
 
@@ -55,9 +56,16 @@ public class LoginController implements Serializable {
     }
 
     public boolean isAdmin() {
-        return usuarioLogueado != null &&
-                usuarioLogueado.getRol() != null &&
-                usuarioLogueado.getRol().equalsIgnoreCase("ADMIN");
+        return usuarioLogueado != null
+                && usuarioLogueado.getRol() != null
+                && usuarioLogueado.getRol().equalsIgnoreCase("ADMIN");
+    }
+
+    public String getNombreUsuario() {
+        if (usuarioLogueado != null) {
+            return usuarioLogueado.getUsername();
+        }
+        return "";
     }
 
     public String getUsername() {
