@@ -1,22 +1,23 @@
 package com.control.model;
 
-import java.io.Serializable;
+import java.util.Date;
 
-public class Puesto implements Serializable {
+public class Puesto {
 
-    private int idPuesto;
+    private Integer idPuesto;
     private String nombre;
-    private boolean activo;
+    private Boolean activo;
+    private Date createdAt;
+    private Date updatedAt;
 
     public Puesto() {
-        this.activo = true;
     }
 
-    public int getIdPuesto() {
+    public Integer getIdPuesto() {
         return idPuesto;
     }
 
-    public void setIdPuesto(int idPuesto) {
+    public void setIdPuesto(Integer idPuesto) {
         this.idPuesto = idPuesto;
     }
 
@@ -28,11 +29,27 @@ public class Puesto implements Serializable {
         this.nombre = nombre;
     }
 
-    public boolean isActivo() {
+    public Boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(boolean activo) {
+    public void setActivo(Boolean activo) {
         this.activo = activo;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Date getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Date updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

@@ -7,7 +7,6 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,7 +47,8 @@ public class EmpleadoController implements Serializable {
             cargarEmpleados();
         } else {
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo guardar"));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Error", "No se pudo guardar"));
         }
     }
 
@@ -63,13 +63,14 @@ public class EmpleadoController implements Serializable {
             cargarEmpleados();
         } else {
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo actualizar"));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Error", "No se pudo actualizar"));
         }
     }
 
     public void eliminar(Empleado e) {
         BaseDeDatos db = new BaseDeDatos();
-        boolean ok = db.eliminarEmpleado(e.getId());
+        boolean ok = db.eliminarEmpleado(e.getIdEmpleado());
 
         if (ok) {
             FacesContext.getCurrentInstance().addMessage(null,
@@ -77,7 +78,8 @@ public class EmpleadoController implements Serializable {
             cargarEmpleados();
         } else {
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo eliminar"));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Error", "No se pudo eliminar"));
         }
     }
 

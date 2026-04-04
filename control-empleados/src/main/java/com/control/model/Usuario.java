@@ -1,41 +1,26 @@
 package com.control.model;
 
-import java.io.Serializable;
+import java.util.Date;
 
-public class Usuario implements Serializable {
+public class Usuario {
 
-    private int idUsuario;
+    private Integer idUsuario;
     private String username;
     private String password;
     private String rol;
-    private boolean activo;
+    private Boolean activo;
     private Integer idEmpleado;
-    private Empleado empleado;
+    private Date createdAt;
+    private Date updatedAt;
 
     public Usuario() {
-        this.activo = true;
     }
 
-    public Usuario(int idUsuario, String username, String password, String rol,
-                   boolean activo, Integer idEmpleado, Empleado empleado) {
-        this.idUsuario = idUsuario;
-        this.username = username;
-        this.password = password;
-        this.rol = rol;
-        this.activo = activo;
-        this.idEmpleado = idEmpleado;
-        this.empleado = empleado;
-    }
-
-    public boolean esAdmin() {
-        return "ADMIN".equalsIgnoreCase(rol) || "Administrador".equalsIgnoreCase(rol);
-    }
-
-    public int getIdUsuario() {
+    public Integer getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(int idUsuario) {
+    public void setIdUsuario(Integer idUsuario) {
         this.idUsuario = idUsuario;
     }
 
@@ -63,11 +48,11 @@ public class Usuario implements Serializable {
         this.rol = rol;
     }
 
-    public boolean isActivo() {
+    public Boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(boolean activo) {
+    public void setActivo(Boolean activo) {
         this.activo = activo;
     }
 
@@ -79,14 +64,19 @@ public class Usuario implements Serializable {
         this.idEmpleado = idEmpleado;
     }
 
-    public Empleado getEmpleado() {
-        return empleado;
+    public Date getCreatedAt() {
+        return createdAt;
     }
 
-    public void setEmpleado(Empleado empleado) {
-        this.empleado = empleado;
-        if (empleado != null) {
-            this.idEmpleado = empleado.getId();
-        }
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Date getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Date updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

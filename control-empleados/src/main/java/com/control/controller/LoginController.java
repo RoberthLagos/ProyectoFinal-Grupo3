@@ -1,11 +1,11 @@
 package com.control.controller;
+
 import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Usuario;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-
 import java.io.IOException;
 import java.io.Serializable;
 
@@ -23,11 +23,14 @@ public class LoginController implements Serializable {
 
         if (u != null) {
             usuarioLogueado = u;
-
             FacesContext.getCurrentInstance().getExternalContext()
                     .getSessionMap().put("usuarioLogueado", usuarioLogueado);
 
-            return "index.xhtml?faces-redirect=true";
+            if (u.getRol() != null && u.getRol().equalsIgnoreCase("admin")) {
+                return "admin.xhtml?faces-redirect=true";
+            } else {
+                return "marcacion.xhtml?faces-redirect=true";
+            }
         } else {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR,
@@ -47,18 +50,18 @@ public class LoginController implements Serializable {
     public void verificarSesion() {
         try {
             if (usuarioLogueado == null) {
-                FacesContext.getCurrentInstance().getExternalContext()
-                        .redirect("login.xhtml");
+                FacesContext.getCurrentInstance().getExternalContext().redirect("login.xhtml");
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Error al verificar sesion");
+            System.out.println(e.getMessage());
         }
     }
 
     public boolean isAdmin() {
         return usuarioLogueado != null
                 && usuarioLogueado.getRol() != null
-                && usuarioLogueado.getRol().equalsIgnoreCase("ADMIN");
+                && usuarioLogueado.getRol().equalsIgnoreCase("admin");
     }
 
     public String getNombreUsuario() {

@@ -1,35 +1,29 @@
 package com.control.model;
 
-import java.io.Serializable;
 import java.util.Date;
 
-public class Empleado implements Serializable {
+public class Empleado {
 
-    private int id;
+    private Integer idEmpleado;
     private String nombre;
     private String apellido;
     private String email;
     private String telefono;
-    private String identidad;
     private Date fechaContrato;
-    private int idPuesto;
-    private String puesto;
-    private boolean activo;
+    private Integer idPuesto;
+    private Boolean activo;
+    private Date createdAt;
+    private Date updatedAt;
 
     public Empleado() {
-        this.activo = true;
     }
 
-    public String getNombreCompleto() {
-        return nombre + " " + apellido;
+    public Integer getIdEmpleado() {
+        return idEmpleado;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setIdEmpleado(Integer idEmpleado) {
+        this.idEmpleado = idEmpleado;
     }
 
     public String getNombre() {
@@ -64,14 +58,6 @@ public class Empleado implements Serializable {
         this.telefono = telefono;
     }
 
-    public String getIdentidad() {
-        return identidad;
-    }
-
-    public void setIdentidad(String identidad) {
-        this.identidad = identidad;
-    }
-
     public Date getFechaContrato() {
         return fechaContrato;
     }
@@ -80,27 +66,35 @@ public class Empleado implements Serializable {
         this.fechaContrato = fechaContrato;
     }
 
-    public int getIdPuesto() {
+    public Integer getIdPuesto() {
         return idPuesto;
     }
 
-    public void setIdPuesto(int idPuesto) {
+    public void setIdPuesto(Integer idPuesto) {
         this.idPuesto = idPuesto;
     }
 
-    public String getPuesto() {
-        return puesto;
-    }
-
-    public void setPuesto(String puesto) {
-        this.puesto = puesto;
-    }
-
-    public boolean isActivo() {
+    public Boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(boolean activo) {
+    public void setActivo(Boolean activo) {
         this.activo = activo;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Date getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Date updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

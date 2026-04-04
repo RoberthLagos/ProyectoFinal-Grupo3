@@ -1,28 +1,24 @@
 package com.control.model;
 
-import java.io.Serializable;
 import java.util.Date;
 
-public class Marcacion implements Serializable {
+public class Marcacion {
 
-    private int idMarcacion;
+    private Integer idMarcacion;
     private Date fechaHora;
     private String tipo;
+    private Integer idEmpleado;
     private String observacion;
-    private int idEmpleado;
-    private String nombreEmpleado;
-    private boolean activo;
+    private Date createdAt;
 
     public Marcacion() {
-        this.activo = true;
-        this.fechaHora = new Date();
     }
 
-    public int getIdMarcacion() {
+    public Integer getIdMarcacion() {
         return idMarcacion;
     }
 
-    public void setIdMarcacion(int idMarcacion) {
+    public void setIdMarcacion(Integer idMarcacion) {
         this.idMarcacion = idMarcacion;
     }
 
@@ -42,6 +38,14 @@ public class Marcacion implements Serializable {
         this.tipo = tipo;
     }
 
+    public Integer getIdEmpleado() {
+        return idEmpleado;
+    }
+
+    public void setIdEmpleado(Integer idEmpleado) {
+        this.idEmpleado = idEmpleado;
+    }
+
     public String getObservacion() {
         return observacion;
     }
@@ -50,27 +54,11 @@ public class Marcacion implements Serializable {
         this.observacion = observacion;
     }
 
-    public int getIdEmpleado() {
-        return idEmpleado;
+    public Date getCreatedAt() {
+        return createdAt;
     }
 
-    public void setIdEmpleado(int idEmpleado) {
-        this.idEmpleado = idEmpleado;
-    }
-
-    public String getNombreEmpleado() {
-        return nombreEmpleado;
-    }
-
-    public void setNombreEmpleado(String nombreEmpleado) {
-        this.nombreEmpleado = nombreEmpleado;
-    }
-
-    public boolean isActivo() {
-        return activo;
-    }
-
-    public void setActivo(boolean activo) {
-        this.activo = activo;
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
     }
 }

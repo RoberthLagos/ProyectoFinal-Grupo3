@@ -1,4 +1,5 @@
 package com.control.controller;
+
 import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Usuario;
 import jakarta.annotation.PostConstruct;
