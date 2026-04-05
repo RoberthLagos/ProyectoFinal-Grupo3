@@ -525,6 +525,7 @@ public class BaseDeDatos {
 
             elimino = ps.executeUpdate() > 0;
             ps.close();
+            
 
         } catch (Exception e) {
             System.out.println("Error al eliminar marcacion");
