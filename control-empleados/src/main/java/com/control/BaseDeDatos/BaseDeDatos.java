@@ -460,6 +460,39 @@ public class BaseDeDatos {
         return lista;
     }
 
+    public List<Marcacion> listarMarcacionesPorEmpleado(int idEmpleado) {
+        List<Marcacion> lista = new ArrayList<>();
+
+        try {
+            PreparedStatement ps = conectar(
+                    "SELECT * FROM marcacion WHERE id_empleado=? ORDER BY fecha_hora DESC"
+            );
+            ps.setInt(1, idEmpleado);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Marcacion m = new Marcacion();
+                m.setIdMarcacion(rs.getInt("id_marcacion"));
+                m.setFechaHora(rs.getTimestamp("fecha_hora"));
+                m.setTipo(rs.getString("tipo"));
+                m.setIdEmpleado(rs.getInt("id_empleado"));
+                m.setObservacion(rs.getString("observacion"));
+                m.setCreatedAt(rs.getTimestamp("created_at"));
+                lista.add(m);
+            }
+
+            rs.close();
+            ps.close();
+
+        } catch (Exception e) {
+            System.out.println("Error al consultar marcaciones por empleado");
+            System.out.println(e.getMessage());
+        }
+
+        return lista;
+    }
+
     public boolean insertarMarcacion(Marcacion marcacion) {
         boolean guardo = false;
 

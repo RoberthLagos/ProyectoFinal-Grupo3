@@ -1,4 +1,5 @@
 package com.control.controller;
+import com.control.model.Usuario;
 
 import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Marcacion;
@@ -30,7 +31,23 @@ public class MarcacionController implements Serializable {
 
     public void cargarMarcaciones() {
         BaseDeDatos db = new BaseDeDatos();
-        listaMarcaciones = db.listarMarcaciones();
+
+        FacesContext context = FacesContext.getCurrentInstance();
+        Usuario usuarioLogueado = (Usuario) context.getExternalContext()
+                .getSessionMap().get("usuarioLogueado");
+
+        if (usuarioLogueado != null) {
+            if (usuarioLogueado.getRol() != null
+                    && usuarioLogueado.getRol().equalsIgnoreCase("admin")) {
+                listaMarcaciones = db.listarMarcaciones(); // ADMIN VE TODO
+            } else if (usuarioLogueado.getIdEmpleado() != null) {
+                listaMarcaciones = db.listarMarcacionesPorEmpleado(usuarioLogueado.getIdEmpleado()); // USUARIO SOLO LAS SUYAS
+            } else {
+                listaMarcaciones = new ArrayList<>();
+            }
+        } else {
+            listaMarcaciones = new ArrayList<>();
+        }
 
         if (listaMarcaciones == null) {
             listaMarcaciones = new ArrayList<>();
