@@ -9,7 +9,7 @@ import jakarta.inject.Named;
 import java.io.IOException;
 import java.io.Serializable;
 
-@Named
+@Named("loginControl")
 @SessionScoped
 public class LoginController implements Serializable {
 
