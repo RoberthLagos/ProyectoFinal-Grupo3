@@ -31,7 +31,7 @@ public class BaseDeDatos {
             }
 
             conexion = DriverManager.getConnection(
-                    "jdbc:ucanaccess://C:\\Users\\jesus\\Documents\\GitHub\\ProyectoFinal-Grupo3\\bd\\DatabasePF.accdb"
+                    "jdbc:ucanaccess://C:\\projects\\ProgramacionWeb\\ProyectoFinal-Grupo3\\bd\\DatabasePF.accdb"
             );
 
             ps = conexion.prepareStatement(sql);
