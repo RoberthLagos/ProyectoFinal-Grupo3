@@ -218,6 +218,7 @@
                                 <div class="campo-bloque">
                                     <p:outputLabel for="fechaEmp" value="Fecha de contrato:" />
                                     <p:datePicker id="fechaEmp"
+                                                  required="true"
                                                   value="#{empleadoController.nuevoEmpleado.fechaContrato}"
                                                   pattern="dd/MM/yyyy"
                                                   showIcon="true" />
@@ -226,6 +227,7 @@
                                 <div class="campo-bloque">
                                     <p:outputLabel for="puestoEmp" value="ID Puesto:" />
                                     <p:inputText id="puestoEmp"
+                                                 required="true"
                                                  value="#{empleadoController.nuevoEmpleado.idPuesto}" />
                                 </div>
 
@@ -345,6 +347,7 @@
                                 <div class="campo-bloque">
                                     <p:outputLabel for="rolUser" value="Rol:" />
                                     <p:selectOneMenu id="rolUser"
+                                                     required="true"
                                                      value="#{usuarioController.nuevoUsuario.rol}">
                                         <f:selectItem itemLabel="Seleccione" itemValue="" />
                                         <f:selectItem itemLabel="admin" itemValue="admin" />
@@ -355,6 +358,7 @@
                                 <div class="campo-bloque">
                                     <p:outputLabel for="idEmpleadoUser" value="ID Empleado:" />
                                     <p:inputText id="idEmpleadoUser"
+                                                 required="true"
                                                  value="#{usuarioController.nuevoUsuario.idEmpleado}" />
                                 </div>
 
