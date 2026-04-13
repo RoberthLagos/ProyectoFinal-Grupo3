@@ -1,39 +1,32 @@
 package com.control.model;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.util.Date;
 
-public class Marcacion implements Serializable {
+public class Marcacion {
 
-    private Integer id;
-    private Empleado empleado; // Aquí conectamos la marcación con el empleado
-    private LocalDateTime fechaHora; // Guarda fecha y hora exacta
-    private String tipo; // "ENTRADA" o "SALIDA"
+    private Integer idMarcacion;
+    private Date fechaHora;
+    private String tipo;
+    private Integer idEmpleado;
+    private String observacion;
+    private Date createdAt;
 
     public Marcacion() {
     }
 
-    public Integer getId() {
-        return id;
+    public Integer getIdMarcacion() {
+        return idMarcacion;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public void setIdMarcacion(Integer idMarcacion) {
+        this.idMarcacion = idMarcacion;
     }
 
-    public Empleado getEmpleado() {
-        return empleado;
-    }
-
-    public void setEmpleado(Empleado empleado) {
-        this.empleado = empleado;
-    }
-
-    public LocalDateTime getFechaHora() {
+    public Date getFechaHora() {
         return fechaHora;
     }
 
-    public void setFechaHora(LocalDateTime fechaHora) {
+    public void setFechaHora(Date fechaHora) {
         this.fechaHora = fechaHora;
     }
 
@@ -43,5 +36,29 @@ public class Marcacion implements Serializable {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
+    }
+
+    public Integer getIdEmpleado() {
+        return idEmpleado;
+    }
+
+    public void setIdEmpleado(Integer idEmpleado) {
+        this.idEmpleado = idEmpleado;
+    }
+
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
     }
 }

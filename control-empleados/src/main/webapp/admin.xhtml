@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Panel Administrador</title>
+    <h:outputStylesheet name="estlios.css" />
+    <style>
+        .contenedor {
+            padding: 20px;
+        }
+
+        .menu-superior {
+            margin-bottom: 20px;
+        }
+
+        .cerrar-sesion {
+            float: right;
+            background-color: #d9534f !important;
+            border: none !important;
+        }
+
+        .campo-bloque {
+            margin-bottom: 15px;
+        }
+
+        .acciones-form {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-principal-local {
+            background-color: #004a99 !important;
+            border: none !important;
+        }
+
+        .btn-editar {
+            background-color: #f0ad4e !important;
+            border: none !important;
+            color: #000 !important;
+            margin-right: 6px;
+        }
+
+        .btn-eliminar {
+            background-color: #d9534f !important;
+            border: none !important;
+        }
+
+        .titulo-bienvenida {
+            margin-bottom: 20px;
+            color: #333;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="header-sistema">
+        <h1>Sistema de Control de Asistencia - Panel Administrador</h1>
+    </div>
+
+    <div class="contenedor">
+
+        <h:form id="formMenu" class="menu-superior">
+            <p:menubar>
+                <p:menuitem value="Admin" icon="pi pi-home" outcome="admin.xhtml" />
+
+                <f:facet name="options">
+                    <p:commandButton value="Cerrar Sesión"
+                                     icon="pi pi-sign-out"
+                                     action="#{loginControl.logout}"
+                                     ajax="false"
+                                     styleClass="cerrar-sesion" />
+                </f:facet>
+            </p:menubar>
+        </h:form>
+
+        <p:growl id="growl" showDetail="true" life="3500" />
+
+        <div class="titulo-bienvenida">
+            <h2>Bienvenido, #{loginControl.nombreUsuario}</h2>
+        </div>
+
+        <p:tabView id="tabsAdmin" dynamic="false">
+
+            <p:tab title="Puestos">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <h:form id="formPuestoNuevo">
+                            <p:card>
+                                <f:facet name="title">Nuevo Puesto</f:facet>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="nombrePuesto" value="Nombre del puesto:" />
+                                    <p:inputText id="nombrePuesto"
+                                                 value="#{puestoController.nuevoPuesto.nombre}"
+                                                 required="true"
+                                                 requiredMessage="El nombre del puesto es obligatorio." />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="activoPuesto" value="Activo:" />
+                                    <p:selectBooleanCheckbox id="activoPuesto"
+                                                             value="#{puestoController.nuevoPuesto.activo}" />
+                                </div>
+
+                                <div class="acciones-form">
+                                    <p:commandButton value="Guardar"
+                                                     icon="pi pi-save"
+                                                     action="#{puestoController.guardar}"
+                                                     update=":tabsAdmin:formTablaPuestos :growl :tabsAdmin:formPuestoNuevo"
+                                                     process="@form"
+                                                     styleClass="btn-principal-local" />
+                                    <p:commandButton value="Limpiar"
+                                                     icon="pi pi-refresh"
+                                                     actionListener="#{puestoController.limpiar}"
+                                                     update="@form"
+                                                     process="@this"
+                                                     immediate="true" />
+                                </div>
+                            </p:card>
+                        </h:form>
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <h:form id="formTablaPuestos">
+                            <p:card>
+                                <f:facet name="title">Listado de Puestos</f:facet>
+
+                                <p:dataTable id="tablaPuestos"
+                                             value="#{puestoController.listaPuestos}"
+                                             var="p"
+                                             paginator="true"
+                                             rows="6"
+                                             responsiveLayout="scroll"
+                                             emptyMessage="No hay puestos registrados.">
+
+                                    <p:column headerText="ID">
+                                        <h:outputText value="#{p.idPuesto}" />
+                                    </p:column>
+
+                                    <p:column headerText="Nombre">
+                                        <h:outputText value="#{p.nombre}" />
+                                    </p:column>
+
+                                    <p:column headerText="Activo">
+                                        <h:outputText value="#{p.activo ? 'Sí' : 'No'}" />
+                                    </p:column>
+
+                                    <p:column headerText="Acciones">
+                                        <p:commandButton value="Editar"
+                                                         icon="pi pi-pencil"
+                                                         styleClass="btn-editar"
+                                                         process="@this"
+                                                         update=":formEditarPuesto"
+                                                         actionListener="#{puestoController.seleccionar(p)}"
+                                                         oncomplete="PF('dlgPuesto').show()" />
+
+                                        <p:commandButton value="Eliminar"
+                                                         icon="pi pi-trash"
+                                                         styleClass="btn-eliminar"
+                                                         action="#{puestoController.eliminar(p)}"
+                                                         update="@form :growl"
+                                                         process="@this">
+                                            <p:confirm header="Confirmar"
+                                                       message="¿Eliminar este puesto?"
+                                                       icon="pi pi-exclamation-triangle" />
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:card>
+                        </h:form>
+                    </div>
+                </div>
+            </p:tab>
+
+            <p:tab title="Empleados">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <h:form id="formEmpleadoNuevo">
+                            <p:card>
+                                <f:facet name="title">Nuevo Empleado</f:facet>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="nombreEmp" value="Nombre:" />
+                                    <p:inputText id="nombreEmp"
+                                                 value="#{empleadoController.nuevoEmpleado.nombre}"
+                                                 required="true"
+                                                 requiredMessage="El nombre es obligatorio." />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="apellidoEmp" value="Apellido:" />
+                                    <p:inputText id="apellidoEmp"
+                                                 value="#{empleadoController.nuevoEmpleado.apellido}"
+                                                 required="true"
+                                                 requiredMessage="El apellido es obligatorio." />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="emailEmp" value="Email:" />
+                                    <p:inputText id="emailEmp"
+                                                 value="#{empleadoController.nuevoEmpleado.email}" />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="telefonoEmp" value="Teléfono:" />
+                                    <p:inputText id="telefonoEmp"
+                                                 value="#{empleadoController.nuevoEmpleado.telefono}" />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="fechaEmp" value="Fecha de contrato:" />
+                                    <p:datePicker id="fechaEmp"
+                                                  required="true"
+                                                  value="#{empleadoController.nuevoEmpleado.fechaContrato}"
+                                                  pattern="dd/MM/yyyy"
+                                                  showIcon="true" />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="puestoEmp" value="ID Puesto:" />
+                                    <p:inputText id="puestoEmp"
+                                                 required="true"
+                                                 value="#{empleadoController.nuevoEmpleado.idPuesto}" />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="activoEmp" value="Activo:" />
+                                    <p:selectBooleanCheckbox id="activoEmp"
+                                                             value="#{empleadoController.nuevoEmpleado.activo}" />
+                                </div>
+
+                                <div class="acciones-form">
+                                    <p:commandButton value="Guardar"
+                                                     icon="pi pi-save"
+                                                     action="#{empleadoController.guardar}"
+                                                     update=":tabsAdmin:formTablaEmpleados :growl :tabsAdmin:formEmpleadoNuevo"
+                                                     process="@form"
+                                                     styleClass="btn-principal-local" />
+                                    <p:commandButton value="Limpiar"
+                                                     icon="pi pi-refresh"
+                                                     actionListener="#{empleadoController.limpiar}"
+                                                     update="@form"
+                                                     process="@this"
+                                                     immediate="true" />
+                                </div>
+                            </p:card>
+                        </h:form>
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <h:form id="formTablaEmpleados">
+                            <p:card>
+                                <f:facet name="title">Listado de Empleados</f:facet>
+
+                                <p:dataTable id="tablaEmpleados"
+                                             value="#{empleadoController.listaEmpleados}"
+                                             var="e"
+                                             paginator="true"
+                                             rows="6"
+                                             responsiveLayout="scroll"
+                                             emptyMessage="No hay empleados registrados.">
+
+                                    <p:column headerText="ID">
+                                        <h:outputText value="#{e.idEmpleado}" />
+                                    </p:column>
+
+                                    <p:column headerText="Nombre">
+                                        <h:outputText value="#{e.nombre}" />
+                                    </p:column>
+
+                                    <p:column headerText="Apellido">
+                                        <h:outputText value="#{e.apellido}" />
+                                    </p:column>
+
+                                    <p:column headerText="Email">
+                                        <h:outputText value="#{e.email}" />
+                                    </p:column>
+
+                                    <p:column headerText="Teléfono">
+                                        <h:outputText value="#{e.telefono}" />
+                                    </p:column>
+
+                                    <p:column headerText="Puesto ID">
+                                        <h:outputText value="#{e.idPuesto}" />
+                                    </p:column>
+
+                                    <p:column headerText="Acciones">
+                                        <p:commandButton value="Editar"
+                                                         icon="pi pi-pencil"
+                                                         styleClass="btn-editar"
+                                                         process="@this"
+                                                         update=":formEditarEmpleado"
+                                                         actionListener="#{empleadoController.seleccionar(e)}"
+                                                         oncomplete="PF('dlgEmpleado').show()" />
+
+                                        <p:commandButton value="Eliminar"
+                                                         icon="pi pi-trash"
+                                                         styleClass="btn-eliminar"
+                                                         action="#{empleadoController.eliminar(e)}"
+                                                         update="@form :growl"
+                                                         process="@this">
+                                            <p:confirm header="Confirmar"
+                                                       message="¿Eliminar este empleado?"
+                                                       icon="pi pi-exclamation-triangle" />
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:card>
+                        </h:form>
+                    </div>
+                </div>
+            </p:tab>
+
+            <p:tab title="Usuarios">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <h:form id="formUsuarioNuevo">
+                            <p:card>
+                                <f:facet name="title">Nuevo Usuario</f:facet>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="userName" value="Username:" />
+                                    <p:inputText id="userName"
+                                                 value="#{usuarioController.nuevoUsuario.username}"
+                                                 required="true"
+                                                 requiredMessage="El username es obligatorio." />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="passUser" value="Contraseña:" />
+                                    <p:password id="passUser"
+                                                value="#{usuarioController.nuevoUsuario.password}"
+                                                feedback="false"
+                                                required="true"
+                                                requiredMessage="La contraseña es obligatoria." />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="rolUser" value="Rol:" />
+                                    <p:selectOneMenu id="rolUser"
+                                                     required="true"
+                                                     value="#{usuarioController.nuevoUsuario.rol}">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                        <f:selectItem itemLabel="admin" itemValue="admin" />
+                                        <f:selectItem itemLabel="usuario" itemValue="usuario" />
+                                    </p:selectOneMenu>
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="idEmpleadoUser" value="ID Empleado:" />
+                                    <p:inputText id="idEmpleadoUser"
+                                                 required="true"
+                                                 value="#{usuarioController.nuevoUsuario.idEmpleado}" />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="activoUser" value="Activo:" />
+                                    <p:selectBooleanCheckbox id="activoUser"
+                                                             value="#{usuarioController.nuevoUsuario.activo}" />
+                                </div>
+
+                                <div class="acciones-form">
+                                    <p:commandButton value="Guardar"
+                                                     icon="pi pi-save"
+                                                     action="#{usuarioController.guardar}"
+                                                     update=":tabsAdmin:formTablaUsuarios :growl :tabsAdmin:formUsuarioNuevo"
+                                                     process="@form"
+                                                     styleClass="btn-principal-local" />
+                                    <p:commandButton value="Limpiar"
+                                                     icon="pi pi-refresh"
+                                                     actionListener="#{usuarioController.limpiar}"
+                                                     update="@form"
+                                                     process="@this"
+                                                     immediate="true" />
+                                </div>
+                            </p:card>
+                        </h:form>
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <h:form id="formTablaUsuarios">
+                            <p:card>
+                                <f:facet name="title">Listado de Usuarios</f:facet>
+
+                                <p:dataTable id="tablaUsuarios"
+                                             value="#{usuarioController.listaUsuarios}"
+                                             var="u"
+                                             paginator="true"
+                                             rows="6"
+                                             responsiveLayout="scroll"
+                                             emptyMessage="No hay usuarios registrados.">
+
+                                    <p:column headerText="ID">
+                                        <h:outputText value="#{u.idUsuario}" />
+                                    </p:column>
+
+                                    <p:column headerText="Username">
+                                        <h:outputText value="#{u.username}" />
+                                    </p:column>
+
+                                    <p:column headerText="Rol">
+                                        <h:outputText value="#{u.rol}" />
+                                    </p:column>
+
+                                    <p:column headerText="ID Empleado">
+                                        <h:outputText value="#{u.idEmpleado}" />
+                                    </p:column>
+
+                                    <p:column headerText="Activo">
+                                        <h:outputText value="#{u.activo ? 'Sí' : 'No'}" />
+                                    </p:column>
+
+                                    <p:column headerText="Acciones">
+                                        <p:commandButton value="Editar"
+                                                         icon="pi pi-pencil"
+                                                         styleClass="btn-editar"
+                                                         process="@this"
+                                                         update=":formEditarUsuario"
+                                                         actionListener="#{usuarioController.seleccionar(u)}"
+                                                         oncomplete="PF('dlgUsuario').show()" />
+
+                                        <p:commandButton value="Eliminar"
+                                                         icon="pi pi-trash"
+                                                         styleClass="btn-eliminar"
+                                                         action="#{usuarioController.eliminar(u)}"
+                                                         update="@form :growl"
+                                                         process="@this">
+                                            <p:confirm header="Confirmar"
+                                                       message="¿Eliminar este usuario?"
+                                                       icon="pi pi-exclamation-triangle" />
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:card>
+                        </h:form>
+                    </div>
+                </div>
+            </p:tab>
+
+            <p:tab title="Marcaciones">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <h:form id="formMarcacionNueva">
+                            <p:card>
+                                <f:facet name="title">Nueva Marcación</f:facet>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="idEmpMarc" value="ID Empleado:" />
+                                    <p:inputText id="idEmpMarc"
+                                                 value="#{marcacionController.nuevaMarcacion.idEmpleado}"
+                                                 required="true"
+                                                 requiredMessage="El ID del empleado es obligatorio." />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="tipoMarc" value="Tipo:" />
+                                    <p:selectOneMenu id="tipoMarc"
+                                                     value="#{marcacionController.nuevaMarcacion.tipo}">
+                                        <f:selectItem itemLabel="Seleccione" itemValue="" />
+                                        <f:selectItem itemLabel="ENTRADA" itemValue="ENTRADA" />
+                                        <f:selectItem itemLabel="SALIDA" itemValue="SALIDA" />
+                                    </p:selectOneMenu>
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="fechaMarc" value="Fecha y Hora:" />
+                                    <p:datePicker id="fechaMarc"
+                                                  value="#{marcacionController.nuevaMarcacion.fechaHora}"
+                                                  pattern="dd/MM/yyyy HH:mm"
+                                                  showTime="true"
+                                                  hourFormat="24"
+                                                  showIcon="true" />
+                                </div>
+
+                                <div class="campo-bloque">
+                                    <p:outputLabel for="obsMarc" value="Observación:" />
+                                    <p:inputTextarea id="obsMarc"
+                                                     value="#{marcacionController.nuevaMarcacion.observacion}"
+                                                     rows="3" />
+                                </div>
+
+                                <div class="acciones-form">
+                                    <p:commandButton value="Guardar"
+                                                     icon="pi pi-save"
+                                                     action="#{marcacionController.guardar}"
+                                                     update=":tabsAdmin:formTablaMarcaciones :growl :tabsAdmin:formMarcacionNueva"
+                                                     process="@form"
+                                                     styleClass="btn-principal-local" />
+                                    <p:commandButton value="Limpiar"
+                                                     icon="pi pi-refresh"
+                                                     actionListener="#{marcacionController.limpiar}"
+                                                     update="@form"
+                                                     process="@this"
+                                                     immediate="true" />
+                                </div>
+                            </p:card>
+                        </h:form>
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <h:form id="formTablaMarcaciones">
+                            <p:card>
+                                <f:facet name="title">Listado de Marcaciones</f:facet>
+
+                                <p:dataTable id="tablaMarcaciones"
+                                             value="#{marcacionController.listaMarcaciones}"
+                                             var="m"
+                                             paginator="true"
+                                             rows="8"
+                                             responsiveLayout="scroll"
+                                             emptyMessage="No hay marcaciones registradas.">
+
+                                    <p:column headerText="ID">
+                                        <h:outputText value="#{m.idMarcacion}" />
+                                    </p:column>
+
+                                    <p:column headerText="ID Empleado">
+                                        <h:outputText value="#{m.idEmpleado}" />
+                                    </p:column>
+
+                                    <p:column headerText="Tipo">
+                                        <h:outputText value="#{m.tipo}" />
+                                    </p:column>
+
+                                    <p:column headerText="Fecha y Hora">
+                                        <h:outputText value="#{m.fechaHora}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                                        </h:outputText>
+                                    </p:column>
+
+                                    <p:column headerText="Observación">
+                                        <h:outputText value="#{m.observacion}" />
+                                    </p:column>
+
+                                    <p:column headerText="Acciones">
+                                        <p:commandButton value="Editar"
+                                                         icon="pi pi-pencil"
+                                                         styleClass="btn-editar"
+                                                         process="@this"
+                                                         update=":formEditarMarcacion"
+                                                         actionListener="#{marcacionController.seleccionar(m)}"
+                                                         oncomplete="PF('dlgMarcacion').show()" />
+
+                                        <p:commandButton value="Eliminar"
+                                                         icon="pi pi-trash"
+                                                         styleClass="btn-eliminar"
+                                                         action="#{marcacionController.eliminar(m)}"
+                                                         update="@form :growl"
+                                                         process="@this">
+                                            <p:confirm header="Confirmar"
+                                                       message="¿Eliminar esta marcación?"
+                                                       icon="pi pi-exclamation-triangle" />
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:card>
+                        </h:form>
+                    </div>
+                </div>
+            </p:tab>
+
+        </p:tabView>
+
+        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true">
+            <p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes btn-principal-local" icon="pi pi-check" />
+            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no ui-button-secondary" icon="pi pi-times" />
+        </p:confirmDialog>
+
+        <p:dialog id="dialogEditarPuesto" header="Editar Puesto" widgetVar="dlgPuesto" modal="true" responsive="true" width="450">
+            <h:form id="formEditarPuesto">
+                <div class="campo-bloque">
+                    <p:outputLabel for="editNombrePuesto" value="Nombre:" />
+                    <p:inputText id="editNombrePuesto"
+                                 value="#{puestoController.puestoSeleccionado.nombre}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel for="editActivoPuesto" value="Activo:" />
+                    <p:selectBooleanCheckbox id="editActivoPuesto"
+                                             value="#{puestoController.puestoSeleccionado.activo}" />
+                </div>
+
+                <div class="acciones-form">
+                    <p:commandButton value="Actualizar"
+                                     action="#{puestoController.editar}"
+                                     process="@form"
+                                     update=":tabsAdmin:formTablaPuestos :growl"
+                                     oncomplete="PF('dlgPuesto').hide()"
+                                     styleClass="btn-principal-local" />
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <p:dialog id="dialogEditarEmpleado" header="Editar Empleado" widgetVar="dlgEmpleado" modal="true" responsive="true" width="500">
+            <h:form id="formEditarEmpleado">
+                <div class="campo-bloque">
+                    <p:outputLabel value="Nombre:" />
+                    <p:inputText value="#{empleadoController.empleadoSeleccionado.nombre}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Apellido:" />
+                    <p:inputText value="#{empleadoController.empleadoSeleccionado.apellido}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Email:" />
+                    <p:inputText value="#{empleadoController.empleadoSeleccionado.email}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Teléfono:" />
+                    <p:inputText value="#{empleadoController.empleadoSeleccionado.telefono}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Fecha contrato:" />
+                    <p:datePicker value="#{empleadoController.empleadoSeleccionado.fechaContrato}"
+                                  pattern="dd/MM/yyyy"
+                                  showIcon="true" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="ID Puesto:" />
+                    <p:inputText value="#{empleadoController.empleadoSeleccionado.idPuesto}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Activo:" />
+                    <p:selectBooleanCheckbox value="#{empleadoController.empleadoSeleccionado.activo}" />
+                </div>
+
+                <div class="acciones-form">
+                    <p:commandButton value="Actualizar"
+                                     action="#{empleadoController.editar}"
+                                     process="@form"
+                                     update=":tabsAdmin:formTablaEmpleados :growl"
+                                     oncomplete="PF('dlgEmpleado').hide()"
+                                     styleClass="btn-principal-local" />
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <p:dialog id="dialogEditarUsuario" header="Editar Usuario" widgetVar="dlgUsuario" modal="true" responsive="true" width="500">
+            <h:form id="formEditarUsuario">
+                <div class="campo-bloque">
+                    <p:outputLabel value="Username:" />
+                    <p:inputText value="#{usuarioController.usuarioSeleccionado.username}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Contraseña:" />
+                    <p:password value="#{usuarioController.usuarioSeleccionado.password}" feedback="false" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Rol:" />
+                    <p:selectOneMenu value="#{usuarioController.usuarioSeleccionado.rol}">
+                        <f:selectItem itemLabel="admin" itemValue="admin" />
+                        <f:selectItem itemLabel="usuario" itemValue="usuario" />
+                    </p:selectOneMenu>
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="ID Empleado:" />
+                    <p:inputText value="#{usuarioController.usuarioSeleccionado.idEmpleado}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Activo:" />
+                    <p:selectBooleanCheckbox value="#{usuarioController.usuarioSeleccionado.activo}" />
+                </div>
+
+                <div class="acciones-form">
+                    <p:commandButton value="Actualizar"
+                                     action="#{usuarioController.editar}"
+                                     process="@form"
+                                     update=":tabsAdmin:formTablaUsuarios :growl"
+                                     oncomplete="PF('dlgUsuario').hide()"
+                                     styleClass="btn-principal-local" />
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <p:dialog id="dialogEditarMarcacion" header="Editar Marcación" widgetVar="dlgMarcacion" modal="true" responsive="true" width="500">
+            <h:form id="formEditarMarcacion">
+                <div class="campo-bloque">
+                    <p:outputLabel value="ID Empleado:" />
+                    <p:inputText value="#{marcacionController.marcacionSeleccionada.idEmpleado}" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Tipo:" />
+                    <p:selectOneMenu value="#{marcacionController.marcacionSeleccionada.tipo}">
+                        <f:selectItem itemLabel="ENTRADA" itemValue="ENTRADA" />
+                        <f:selectItem itemLabel="SALIDA" itemValue="SALIDA" />
+                    </p:selectOneMenu>
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Fecha y Hora:" />
+                    <p:datePicker value="#{marcacionController.marcacionSeleccionada.fechaHora}"
+                                  pattern="dd/MM/yyyy HH:mm"
+                                  showTime="true"
+                                  hourFormat="24"
+                                  showIcon="true" />
+                </div>
+
+                <div class="campo-bloque">
+                    <p:outputLabel value="Observación:" />
+                    <p:inputTextarea value="#{marcacionController.marcacionSeleccionada.observacion}" rows="3" />
+                </div>
+
+                <div class="acciones-form">
+                    <p:commandButton value="Actualizar"
+                                     action="#{marcacionController.editar}"
+                                     process="@form"
+                                     update=":tabsAdmin:formTablaMarcaciones :growl"
+                                     oncomplete="PF('dlgMarcacion').hide()"
+                                     styleClass="btn-principal-local" />
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </div>
+
+</h:body>
+</html>

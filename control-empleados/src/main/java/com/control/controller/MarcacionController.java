@@ -1,39 +1,114 @@
 package com.control.controller;
+import com.control.model.Usuario;
 
-import com.control.model.Empleado;
+import com.control.BaseDeDatos.BaseDeDatos;
 import com.control.model.Marcacion;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import java.io.Serializable;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
-@Named // Esto permite que la página .xhtml reconozca este código
-@SessionScoped // Mantiene los datos mientras el navegador esté abierto
+@Named
+@SessionScoped
 public class MarcacionController implements Serializable {
 
-    private Marcacion nuevaMarcacion = new Marcacion();
-    private List<Marcacion> listaMarcaciones = new ArrayList<>();
+    private Marcacion nuevaMarcacion;
+    private Marcacion marcacionSeleccionada;
+    private List<Marcacion> listaMarcaciones;
 
-    public MarcacionController() {
-        // Por ahora, inicializamos un empleado vacío dentro de la marcación
-        nuevaMarcacion.setEmpleado(new Empleado());
+    @PostConstruct
+    public void init() {
+        nuevaMarcacion = new Marcacion();
+        marcacionSeleccionada = new Marcacion();
+        listaMarcaciones = new ArrayList<>();
+        cargarMarcaciones();
     }
 
-    // El método que se activará al hacer clic en el botón
-    public void registrarMarcacion(String tipo) {
-        nuevaMarcacion.setFechaHora(LocalDateTime.now());
-        nuevaMarcacion.setTipo(tipo);
+    public void cargarMarcaciones() {
+        BaseDeDatos db = new BaseDeDatos();
 
-        // Guardamos la marcación en nuestra lista temporal
-        listaMarcaciones.add(nuevaMarcacion);
+        FacesContext context = FacesContext.getCurrentInstance();
+        Usuario usuarioLogueado = (Usuario) context.getExternalContext()
+                .getSessionMap().get("usuarioLogueado");
 
-        // Limpiamos para la siguiente marcación
+        if (usuarioLogueado != null) {
+            if (usuarioLogueado.getRol() != null
+                    && usuarioLogueado.getRol().equalsIgnoreCase("admin")) {
+                listaMarcaciones = db.listarMarcaciones(); // ADMIN VE TODO
+            } else if (usuarioLogueado.getIdEmpleado() != null) {
+                listaMarcaciones = db.listarMarcacionesPorEmpleado(usuarioLogueado.getIdEmpleado()); // USUARIO SOLO LAS SUYAS
+            } else {
+                listaMarcaciones = new ArrayList<>();
+            }
+        } else {
+            listaMarcaciones = new ArrayList<>();
+        }
+
+        if (listaMarcaciones == null) {
+            listaMarcaciones = new ArrayList<>();
+        }
+    }
+
+    public void guardar() {
+        nuevaMarcacion.setFechaHora(new Date());
+
+        BaseDeDatos db = new BaseDeDatos();
+        boolean ok = db.insertarMarcacion(nuevaMarcacion);
+
+        if (ok) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Marcacion guardada"));
+            nuevaMarcacion = new Marcacion();
+            cargarMarcaciones();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Error", "No se pudo guardar"));
+        }
+    }
+
+    public void editar() {
+        BaseDeDatos db = new BaseDeDatos();
+        boolean ok = db.actualizarMarcacion(marcacionSeleccionada);
+
+        if (ok) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Marcacion actualizada"));
+            marcacionSeleccionada = new Marcacion();
+            cargarMarcaciones();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Error", "No se pudo actualizar"));
+        }
+    }
+
+    public void eliminar(Marcacion m) {
+        BaseDeDatos db = new BaseDeDatos();
+        boolean ok = db.eliminarMarcacion(m.getIdMarcacion());
+
+        if (ok) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Marcacion eliminada"));
+            cargarMarcaciones();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Error", "No se pudo eliminar"));
+        }
+    }
+
+    public void seleccionar(Marcacion m) {
+        marcacionSeleccionada = m;
+    }
+
+    public void limpiar() {
         nuevaMarcacion = new Marcacion();
-        nuevaMarcacion.setEmpleado(new Empleado());
-
-        System.out.println("¡Marcación de " + tipo + " registrada con éxito!");
     }
 
     public Marcacion getNuevaMarcacion() {
@@ -42,6 +117,14 @@ public class MarcacionController implements Serializable {
 
     public void setNuevaMarcacion(Marcacion nuevaMarcacion) {
         this.nuevaMarcacion = nuevaMarcacion;
+    }
+
+    public Marcacion getMarcacionSeleccionada() {
+        return marcacionSeleccionada;
+    }
+
+    public void setMarcacionSeleccionada(Marcacion marcacionSeleccionada) {
+        this.marcacionSeleccionada = marcacionSeleccionada;
     }
 
     public List<Marcacion> getListaMarcaciones() {

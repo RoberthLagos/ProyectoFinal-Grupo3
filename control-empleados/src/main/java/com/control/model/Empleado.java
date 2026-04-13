@@ -1,26 +1,29 @@
 package com.control.model;
 
-import java.io.Serializable;
+import java.util.Date;
 
-public class Empleado implements Serializable {
+public class Empleado {
 
-    private Integer id;
+    private Integer idEmpleado;
     private String nombre;
     private String apellido;
-    private String identidad;
-    private String puesto;
+    private String email;
+    private String telefono;
+    private Date fechaContrato;
+    private Integer idPuesto;
+    private Boolean activo;
+    private Date createdAt;
+    private Date updatedAt;
 
-    // 2. El Constructor vacío
     public Empleado() {
     }
 
-    // 3. Los Getters y Setters (Los métodos)
-    public Integer getId() {
-        return id;
+    public Integer getIdEmpleado() {
+        return idEmpleado;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public void setIdEmpleado(Integer idEmpleado) {
+        this.idEmpleado = idEmpleado;
     }
 
     public String getNombre() {
@@ -39,19 +42,59 @@ public class Empleado implements Serializable {
         this.apellido = apellido;
     }
 
-    public String getIdentidad() {
-        return identidad;
+    public String getEmail() {
+        return email;
     }
 
-    public void setIdentidad(String identidad) {
-        this.identidad = identidad;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public String getPuesto() {
-        return puesto;
+    public String getTelefono() {
+        return telefono;
     }
 
-    public void setPuesto(String puesto) {
-        this.puesto = puesto;
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public Date getFechaContrato() {
+        return fechaContrato;
+    }
+
+    public void setFechaContrato(Date fechaContrato) {
+        this.fechaContrato = fechaContrato;
+    }
+
+    public Integer getIdPuesto() {
+        return idPuesto;
+    }
+
+    public void setIdPuesto(Integer idPuesto) {
+        this.idPuesto = idPuesto;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Date getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Date updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

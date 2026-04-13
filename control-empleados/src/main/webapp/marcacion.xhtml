@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Marcaciones - Usuario</title>
+    <h:outputStylesheet name="estlios.css" />
+    <style>
+        .contenedor {
+            padding: 20px;
+        }
+        .tarjeta-form {
+            margin-bottom: 20px;
+        }
+        .acciones-marcacion {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn-entrada {
+            background-color: #5cb85c !important;
+            border: none !important;
+        }
+        .btn-salida {
+            background-color: #f0ad4e !important;
+            border: none !important;
+            color: #000 !important;
+        }
+        .cerrar-sesion {
+            float: right;
+            background-color: #d9534f !important;
+            border: none !important;
+        }
+        .subtitulo-box {
+            margin-bottom: 15px;
+            color: #555;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="header-sistema">
+        <h1>Sistema de Control de Asistencia - Grupo #3</h1>
+    </div>
+
+    <div class="contenedor">
+
+        <h:form id="formMenu" class="menu-superior">
+            <p:menubar>
+                <p:menuitem value="Inicio" icon="pi pi-home" outcome="marcacion.xhtml" />
+
+                <f:facet name="options">
+                    <p:commandButton value="Cerrar Sesión"
+                                     icon="pi pi-sign-out"
+                                     action="#{loginControl.logout}"
+                                     ajax="false"
+                                     styleClass="cerrar-sesion" />
+                </f:facet>
+            </p:menubar>
+        </h:form>
+
+        <p:growl id="growl" showDetail="true" life="3000" />
+
+        <h:form id="formInfoUsuario">
+            <p:card style="margin-bottom:20px;">
+                <f:facet name="title">
+                    Mi Información
+                </f:facet>
+
+                <div class="grid">
+                    <div class="col-12 md:col-3">
+                        <strong>Usuario:</strong><br/>
+                        <h:outputText value="#{loginControl.usuarioLogueado.username}" />
+                    </div>
+
+                    <div class="col-12 md:col-3">
+                        <strong>Rol:</strong><br/>
+                        <h:outputText value="#{loginControl.usuarioLogueado.rol}" />
+                    </div>
+
+                    <div class="col-12 md:col-3">
+                        <strong>ID Empleado:</strong><br/>
+                        <h:outputText value="#{loginControl.usuarioLogueado.idEmpleado}" />
+                    </div>
+
+                    <div class="col-12 md:col-3">
+                        <strong>Estado:</strong><br/>
+                        <h:outputText value="#{loginControl.usuarioLogueado.activo ? 'Activo' : 'Inactivo'}" />
+                    </div>
+                </div>
+            </p:card>
+        </h:form>
+
+        <div class="grid">
+            <div class="col-12 md:col-4">
+                <h:form id="formMarcacion">
+                    <p:card styleClass="tarjeta-form">
+                        <f:facet name="title">
+                            Nueva Marcación
+                        </f:facet>
+
+                        <div class="subtitulo-box">
+                            El usuario solo puede registrar entrada o salida.
+                        </div>
+
+                        <div class="field">
+                            <p:outputLabel for="idEmpleado" value="Código de Empleado:" />
+                            <p:inputText id="idEmpleado"
+                                         value="#{marcacionController.nuevaMarcacion.idEmpleado}"
+                                         required="true"
+                                         requiredMessage="Ingrese el código del empleado" />
+                        </div>
+
+                        <div class="field" style="margin-top:15px;">
+                            <p:outputLabel for="observacion" value="Observación:" />
+                            <p:inputTextarea id="observacion"
+                                             value="#{marcacionController.nuevaMarcacion.observacion}"
+                                             rows="3"
+                                             autoResize="false" />
+                        </div>
+
+                        <div class="acciones-marcacion">
+                            <p:commandButton value="Marcar ENTRADA"
+                                             icon="pi pi-sign-in"
+                                             styleClass="btn-entrada"
+                                             actionListener="#{marcacionController.nuevaMarcacion.setTipo('ENTRADA')}"
+                                             action="#{marcacionController.guardar}"
+                                             update=":formTabla :growl formMarcacion"
+                                             process="@form" />
+
+                            <p:commandButton value="Marcar SALIDA"
+                                             icon="pi pi-sign-out"
+                                             styleClass="btn-salida"
+                                             actionListener="#{marcacionController.nuevaMarcacion.setTipo('SALIDA')}"
+                                             action="#{marcacionController.guardar}"
+                                             update=":formTabla :growl formMarcacion"
+                                             process="@form" />
+                        </div>
+                    </p:card>
+                </h:form>
+            </div>
+
+            <div class="col-12 md:col-8">
+                <h:form id="formTabla">
+                    <p:card>
+                        <f:facet name="title">
+                            Historial de Marcaciones
+                        </f:facet>
+
+                        <p:dataTable value="#{marcacionController.listaMarcaciones}"
+                                     var="m"
+                                     paginator="true"
+                                     rows="8"
+                                     emptyMessage="No hay marcaciones registradas."
+                                     responsiveLayout="scroll">
+
+                            <p:column headerText="ID Empleado">
+                                <h:outputText value="#{m.idEmpleado}" />
+                            </p:column>
+
+                            <p:column headerText="Tipo">
+                                <h:outputText value="#{m.tipo}" />
+                            </p:column>
+
+                            <p:column headerText="Fecha y Hora">
+                                <h:outputText value="#{m.fechaHora}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy hh:mm a" />
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="Observación">
+                                <h:outputText value="#{m.observacion}" />
+                            </p:column>
+
+                        </p:dataTable>
+                    </p:card>
+                </h:form>
+            </div>
+        </div>
+    </div>
+
+</h:body>
+</html>
